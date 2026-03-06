@@ -9,7 +9,7 @@ const float SOUND_SPEED = 0.034;  // cm/µs
 const unsigned long TIMEOUT = 30000;  // microsegundos
 
 void setup() {
-  //Serial.begin(115200);   //Borrable para pruebas
+  Serial.begin(115200);   //Borrable para pruebas
   pinMode(TRIG_PIN, OUTPUT);
   pinMode(ECHO_PIN, INPUT);
   pinMode(ledPinRed, OUTPUT);
@@ -31,9 +31,9 @@ float medirDistancia() {
 void loop() {
   // Medir distancia
   float distancia = medirDistancia(); 
-  //Serial.print("Distancia: "); //Borrable para pruebas
-  //Serial.print(distancia);//Borrable para pruebas
-  //Serial.println(" cm");  //Borrable para pruebas
+  Serial.print("Distancia: "); //Borrable para pruebas
+  Serial.print(distancia);//Borrable para pruebas
+  Serial.println(" cm");  //Borrable para pruebas
 
   
   if(distancia < 10) {
@@ -48,6 +48,10 @@ void loop() {
     digitalWrite(ledPinGreen, HIGH); // Enciende el LED verde
     digitalWrite(ledPinRed, LOW);    // Apaga el LED rojo
     digitalWrite(ledPinBlue, LOW);   // Apaga el LED azul
+  }else {
+    digitalWrite(ledPinRed, LOW);    // Apaga el LED rojo
+    digitalWrite(ledPinBlue, LOW);   // Apaga el LED azul
+    digitalWrite(ledPinGreen, LOW);  // Apaga el LED verde
   }
   delay(500);  // Espera medio segundo entre mediciones
 }
